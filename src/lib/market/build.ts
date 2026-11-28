@@ -2,6 +2,7 @@ import { cleanImport } from "./engine.ts";
 import { parseResearchCsv } from "./csv.ts";
 import { DEMO_COMPETITORS, DEMO_MARKETS, DEMO_PRODUCTS, DEMO_REVIEWS } from "./sample.ts";
 import type { Project } from "./types.ts";
+import type { ProductWebDatasetResult } from "./web-research.ts";
 
 export type ResearchInput = {
   name: string;
@@ -30,7 +31,7 @@ export function buildProject(input: ResearchInput, id: string, createdAt: string
 
   if (!input.useDemo) {
     if (!input.csvText.trim()) {
-      return { ok: false, error: "Add a CSV or turn the demonstration dataset back on. Live website collection is not enabled." };
+      return { ok: false, error: "Add a CSV, search the web, or turn the demonstration dataset back on." };
     }
     const parsed = parseResearchCsv(input.csvText);
     if (!parsed.products.length) {
@@ -96,6 +97,55 @@ export function buildProject(input: ResearchInput, id: string, createdAt: string
       researchTypes: input.researchTypes,
       createdAt,
       dataMode,
+      provenance,
+      products: cleaned.products,
+      reviews: cleaned.reviews,
+      excludedIds: [],
+    },
+  };
+}
+
+export function buildWebResearchProject(
+  input: ResearchInput,
+  id: string,
+  createdAt: string,
+  data: ProductWebDatasetResult,
+): { ok: true; project: Project } | { ok: false; error: string } {
+  const name = input.name.trim();
+  const category = input.category.trim();
+  if (name.length < 2) return { ok: false, error: "Enter a product or project name." };
+  if (category.length < 2) return { ok: false, error: "Enter a product category." };
+  if (!input.researchTypes.length) return { ok: false, error: "Pick at least one research type." };
+  if (!data.products.length) return { ok: false, error: "The web search did not return usable product listings." };
+
+  const cleaned = cleanImport(data.products, data.reviews);
+  if (!cleaned.products.length) return { ok: false, error: "Nothing was left after validating the collected listings." };
+  const omittedProducts = data.omittedProducts + cleaned.notes.filter((note) => note.startsWith("Skipped") || note.startsWith("Dropped a duplicate")).length;
+  const provenance = [
+    `Collected on demand with Tavily search and Gemini extraction at ${data.collectedAt}.`,
+    `${cleaned.products.length} listings and ${cleaned.reviews.length} sourced review excerpts were retained from up to ${data.sources.length} search results.`,
+    omittedProducts || data.omittedReviews
+      ? `${omittedProducts} listings and ${data.omittedReviews} review excerpts were omitted because required source evidence was missing or invalid.`
+      : "",
+    "Search results are not exhaustive. Each listing and review links to its source; verify details before relying on them. This project is saved in this browser only.",
+    cleaned.notes.slice(0, 2).join(" "),
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  return {
+    ok: true,
+    project: {
+      id,
+      name,
+      category,
+      description: input.description.trim(),
+      countries: [...new Set(cleaned.products.map((product) => product.market))],
+      competitors: [...new Set(cleaned.products.map((product) => product.competitor))],
+      keywords: input.keywords.trim(),
+      researchTypes: input.researchTypes,
+      createdAt,
+      dataMode: "web_research",
       provenance,
       products: cleaned.products,
       reviews: cleaned.reviews,

@@ -131,7 +131,13 @@ export function Shell({ children }: { children: ReactNode }) {
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-medium">{active ? active.name : "No research open"}</p>
             <p className="truncate text-xs text-muted">
-              {active ? (active.dataMode === "demonstration" ? "Demonstration dataset" : "Imported CSV") : "Start a research project"}
+              {active
+                ? active.dataMode === "demonstration"
+                  ? "Demonstration dataset"
+                  : active.dataMode === "web_research"
+                    ? "Web research"
+                    : "Imported CSV"
+                : "Start a research project"}
             </p>
           </div>
           {projects.length ? (

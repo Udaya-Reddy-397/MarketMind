@@ -1,4 +1,4 @@
-export type Availability = "In stock" | "Limited" | "Out of stock";
+export type Availability = "In stock" | "Limited" | "Out of stock" | "Unknown";
 
 export type Product = {
   id: string;
@@ -25,9 +25,10 @@ export type Review = {
   rating: number;
   market: string;
   date: string;
+  sourceUrl?: string;
 };
 
-export type DataMode = "demonstration" | "imported";
+export type DataMode = "demonstration" | "imported" | "web_research";
 
 export type RateBook = {
   base: "USD";

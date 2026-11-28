@@ -35,7 +35,8 @@ function rowsOf(text: string): string[][] {
 function availabilityOf(value: string): Availability {
   if (/out/i.test(value)) return "Out of stock";
   if (/limit/i.test(value)) return "Limited";
-  return "In stock";
+  if (/in[\s-]*stock|available/i.test(value)) return "In stock";
+  return "Unknown";
 }
 
 export function parseResearchCsv(text: string): { products: Product[]; reviews: Review[]; errors: string[] } {
@@ -48,7 +49,7 @@ export function parseResearchCsv(text: string): { products: Product[]; reviews: 
     return { products: [], reviews: [], errors: ["Header must include type and name."] };
   }
   const products: Product[] = [];
-  const pending: { name: string; market: string; rating: number; text: string; date: string }[] = [];
+  const pending: { name: string; market: string; rating: number; text: string; date: string; sourceUrl: string }[] = [];
   table.slice(1).forEach((record, index) => {
     const cell = (name: string) => (idx(name) >= 0 ? (record[idx(name)] ?? "").trim() : "");
     const type = cell("type").toLowerCase();
@@ -65,7 +66,7 @@ export function parseResearchCsv(text: string): { products: Product[]; reviews: 
         errors.push(`Row ${index + 2}: a review needs review_text and rating.`);
         return;
       }
-      pending.push({ name, market, rating, text: reviewText, date: cell("date") || "Unknown" });
+      pending.push({ name, market, rating, text: reviewText, date: cell("date") || "Unknown", sourceUrl: cell("url") });
       return;
     }
     if (type !== "product") {
@@ -115,6 +116,7 @@ export function parseResearchCsv(text: string): { products: Product[]; reviews: 
       rating: Math.min(5, Math.max(1, item.rating)),
       market: item.market,
       date: item.date,
+      sourceUrl: item.sourceUrl || undefined,
     });
   });
   return { products, reviews, errors };

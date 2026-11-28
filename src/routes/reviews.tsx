@@ -97,6 +97,11 @@ function ReviewsPage() {
                 {review.topics.length ? ` · ${review.topics.join(", ")}` : ""}
               </p>
               <p className="mt-1">{review.text}</p>
+              {project.dataMode === "web_research" && review.sourceUrl ? (
+                <a className="mt-2 inline-flex min-h-11 items-center text-primary underline" href={review.sourceUrl} target="_blank" rel="noreferrer">
+                  Open review source
+                </a>
+              ) : null}
             </li>
           ))}
           {!reviews.length ? <li className="text-sm text-muted">No stored review matches these filters.</li> : null}

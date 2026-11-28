@@ -1,12 +1,14 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
 import { Banner, controlClass, Field, Panel } from "@/components/market/kit";
 import { Shell } from "@/components/market/shell";
-import { buildProject, DEMO_COMPETITORS, DEMO_MARKETS, RESEARCH_TYPES, type ResearchInput } from "@/lib/market/build";
+import { buildProject, buildWebResearchProject, DEMO_COMPETITORS, DEMO_MARKETS, RESEARCH_TYPES, type ResearchInput } from "@/lib/market/build";
 import { CSV_TEMPLATE } from "@/lib/market/sample";
 import { useMarket } from "@/lib/market/store";
 import { useDesk } from "@/lib/market/use-desk";
 import { downloadText } from "@/components/market/kit";
+import { collectMarketResearchOnWeb } from "@/lib/market/ai";
 
 export const Route = createFileRoute("/research")({ component: ResearchPage });
 
@@ -20,9 +22,16 @@ const STEPS = [
   "Save the project in this browser",
 ];
 
+const WEB_STEPS = [
+  "Search up to six public web results",
+  "Keep only listings and review excerpts supported by source text",
+  "Analyze and save the research in this browser",
+];
+
 function ResearchPage() {
   const navigate = useNavigate();
   const addProject = useMarket((state) => state.addProject);
+  const collectWeb = useServerFn(collectMarketResearchOnWeb);
   const { project, analysis } = useDesk();
   const [form, setForm] = useState<ResearchInput>({
     name: "Market research",
@@ -38,12 +47,58 @@ function ResearchPage() {
   const [error, setError] = useState("");
   const [running, setRunning] = useState(false);
   const [step, setStep] = useState(-1);
+  const [useWebResearch, setUseWebResearch] = useState(false);
+  const [webMarkets, setWebMarkets] = useState("US");
 
   function toggle(list: string[], value: string) {
     return list.includes(value) ? list.filter((item) => item !== value) : [...list, value];
   }
 
+  async function startWebResearch() {
+    setError("");
+    setRunning(true);
+    setStep(0);
+    try {
+      const result = await collectWeb({
+        data: {
+          category: form.category,
+          question: form.description,
+          markets: webMarkets.split(",").map((market) => market.trim()).filter(Boolean),
+        },
+      });
+      if (!result.ok) {
+        setError(result.error);
+        setStep(-1);
+        return;
+      }
+      setStep(1);
+      const built = buildWebResearchProject(
+        { ...form, useDemo: false },
+        `p-${Date.now()}`,
+        new Date().toISOString(),
+        result,
+      );
+      if (!built.ok) {
+        setError(built.error);
+        setStep(-1);
+        return;
+      }
+      setStep(2);
+      addProject(built.project);
+      await navigate({ to: "/" });
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : "Live market research failed.");
+      setStep(-1);
+    } finally {
+      setRunning(false);
+    }
+  }
+
   async function start() {
+    if (useWebResearch) {
+      await startWebResearch();
+      return;
+    }
     setError("");
     const built = buildProject(form, `p-${Date.now()}`, new Date().toISOString());
     if (!built.ok) {
@@ -66,7 +121,7 @@ function ResearchPage() {
       <header>
         <h1 className="font-display text-3xl text-fg">New research</h1>
         <p className="mt-1 max-w-3xl text-muted">
-          Research any product category from a CSV you are allowed to use. The bundled demo is wireless headphones only; this desk does not crawl websites.
+          Research from your CSV or search a small set of public web results on request. The headphones catalog is demonstration data; web results are not exhaustive.
         </p>
       </header>
       <Panel>
@@ -108,11 +163,41 @@ function ResearchPage() {
             type="checkbox"
             checked={form.useDemo}
             disabled={!/headphone/i.test(form.category)}
-            onChange={(event) => setForm({ ...form, useDemo: event.target.checked })}
+            onChange={(event) => {
+              setUseWebResearch(false);
+              setForm({ ...form, useDemo: event.target.checked });
+            }}
           />
           Use the wireless headphones demonstration dataset (headphones only)
         </label>
-        {form.useDemo ? (
+        <label className="mt-2 flex min-h-11 items-center gap-2 text-sm">
+          <input
+            type="checkbox"
+            checked={useWebResearch}
+            onChange={(event) => {
+              const checked = event.target.checked;
+              setUseWebResearch(checked);
+              if (checked) setForm((current) => ({ ...current, useDemo: false, csvText: "" }));
+            }}
+          />
+          Search the web and build a dataset (Tavily + Gemini)
+        </label>
+        {useWebResearch ? (
+          <div className="mt-3 grid gap-3 md:grid-cols-2">
+            <Field label="Markets (comma-separated, up to 3)">
+              <input
+                className={controlClass}
+                value={webMarkets}
+                onChange={(event) => setWebMarkets(event.target.value)}
+                placeholder="US, UK, DE"
+                maxLength={130}
+              />
+            </Field>
+            <p className="self-end pb-2 text-sm text-muted">
+              Uses one capped web search. Only source-supported listings and exact review excerpts are saved; verify them at their links.
+            </p>
+          </div>
+        ) : form.useDemo ? (
           <>
             <fieldset className="mt-4">
               <legend className="text-sm font-medium">Markets in the demonstration set</legend>
@@ -164,6 +249,7 @@ function ResearchPage() {
                 const file = event.target.files?.[0];
                 if (!file) return;
                 const csvText = await file.text();
+                setUseWebResearch(false);
                 setForm({ ...form, csvText, useDemo: false });
               }}
             />
@@ -184,11 +270,11 @@ function ResearchPage() {
           onClick={() => void start()}
           className="mt-4 min-h-11 rounded-md bg-primary px-4 text-sm font-semibold text-primary-fg disabled:opacity-60"
         >
-          {running ? "Working…" : "Start market research"}
+          {running ? (useWebResearch ? "Searching…" : "Working…") : useWebResearch ? "Search web and analyze" : "Start market research"}
         </button>
         {step >= 0 ? (
           <ol className="mt-4 flex flex-col gap-1 text-sm" aria-live="polite">
-            {STEPS.map((label, index) => (
+            {(useWebResearch ? WEB_STEPS : STEPS).map((label, index) => (
               <li key={label} className={index <= step ? "text-fg" : "text-muted"}>
                 {index < step ? "Done" : index === step ? "Now" : "Waiting"} — {label}
               </li>

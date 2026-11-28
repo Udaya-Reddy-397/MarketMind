@@ -81,7 +81,15 @@ function ComparePage() {
                       />
                     </td>
                     <td className="py-2 pr-3">
-                      <div className="font-medium">{product.name}</div>
+                      <div className="font-medium">
+                        {project.dataMode === "web_research" ? (
+                          <a className="underline decoration-border underline-offset-2" href={product.url} target="_blank" rel="noreferrer">
+                            {product.name}
+                          </a>
+                        ) : (
+                          product.name
+                        )}
+                      </div>
                       <div className="text-muted">{product.competitor}</div>
                     </td>
                     <td className="py-2 pr-3">{product.market}</td>

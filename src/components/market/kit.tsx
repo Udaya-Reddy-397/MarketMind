@@ -34,9 +34,15 @@ export function Stat({ label, value, hint }: { label: string; value: string; hin
 }
 
 export function Banner({ mode, text }: { mode: DataMode; text: string }) {
+  const label =
+    mode === "demonstration"
+      ? "Demonstration data. "
+      : mode === "web_research"
+        ? "Web research. "
+        : "Imported file. ";
   return (
     <p className="rounded-lg border border-warn bg-warn-bg px-3 py-2 text-sm text-fg" role="note">
-      <strong className="font-semibold">{mode === "demonstration" ? "Demonstration data. " : "Imported file. "}</strong>
+      <strong className="font-semibold">{label}</strong>
       {text}
     </p>
   );

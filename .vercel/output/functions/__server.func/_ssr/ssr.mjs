@@ -103,7 +103,7 @@ var HEADERS = { TSS_SHELL: "X-TSS_SHELL" };
 * the dev styles URL for route-scoped CSS collection.
 */
 async function getStartManifest(matchedRoutes) {
-	const { tsrStartManifest } = await import("../_tanstack-start-manifest_v-B-5Y2EFY.mjs");
+	const { tsrStartManifest } = await import("../_tanstack-start-manifest_v-B5x3DMyg.mjs");
 	const startManifest = tsrStartManifest();
 	let routes = startManifest.routes;
 	routes[rootRouteId];
@@ -125,15 +125,19 @@ async function getStartManifest(matchedRoutes) {
 var manifest = {
 	"130723ba9dd5bf7415404771f290cae717a642eff72e784fea53fa454524d5c1": {
 		functionName: "askMarketAi_createServerFn_handler",
-		importer: () => import("./ai-DXLHayKj.mjs")
+		importer: () => import("./ai-D3-FWWyV.mjs")
+	},
+	"78cbd0d9240f2ab402a1a15cc082b67adb979b88eb50457a73d1c6d02545ab8e": {
+		functionName: "collectMarketResearchOnWeb_createServerFn_handler",
+		importer: () => import("./ai-D3-FWWyV.mjs")
 	},
 	"aa849edbda1472eba758b89d8bbd9c5e1a8dcfbc8c53cf3a8683498f8e6a8e9f": {
 		functionName: "researchProductsOnWeb_createServerFn_handler",
-		importer: () => import("./ai-DXLHayKj.mjs")
+		importer: () => import("./ai-D3-FWWyV.mjs")
 	},
 	"dd52db9e1f0451ea72ce750bac0e2cc603710939862af015224cb128209fcd20": {
 		functionName: "fetchUsdRates_createServerFn_handler",
-		importer: () => import("./ai-DXLHayKj.mjs")
+		importer: () => import("./ai-D3-FWWyV.mjs")
 	}
 };
 async function getServerFnById(id, access) {
@@ -1538,7 +1542,7 @@ var getBaseManifest = getProdBaseManifest;
 var createEarlyHintsForRequest = createEarlyHintsCollector;
 async function loadEntries() {
 	const [routerEntry, startEntry, pluginAdapters] = await Promise.all([
-		import("./router-Bwv1pr6T.mjs").then((n) => n.t),
+		import("./router-Dy67h1oL.mjs").then((n) => n.t),
 		import("./start-5Z2QO8AU.mjs"),
 		import("./empty-plugin-adapters-D9UWiqvJ.mjs")
 	]);
