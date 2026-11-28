@@ -34,7 +34,16 @@ export function Stat({ label, value, hint }: { label: string; value: string; hin
 }
 
 export function Banner({ mode, text }: { mode: DataMode; text: string }) {
-  if (mode === "demonstration") return null;
+  if (mode === "demonstration") {
+    return (
+      <span
+        className="inline-flex w-fit items-center rounded-md border border-border bg-surface px-2.5 py-0.5 text-xs font-medium text-muted"
+        role="note"
+      >
+        Demo data
+      </span>
+    );
+  }
 
   const label =
     mode === "web_research" ? "Web research. " : "Imported file. ";
