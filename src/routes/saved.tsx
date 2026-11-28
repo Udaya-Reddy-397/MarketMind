@@ -27,7 +27,7 @@ function SavedPage() {
                   <div>
                     <h2 className="font-display text-xl">{project.name}</h2>
                     <p className="mt-1 text-sm text-muted">
-                      {project.dataMode === "demonstration" ? "Demonstration" : project.dataMode === "web_research" ? "Web research" : "Imported"} · {project.category} · {project.products.length} listings · {project.reviews.length} reviews · {project.createdAt.slice(0, 10)}
+                      {project.dataMode === "web_research" ? "Web research" : project.dataMode === "imported" ? "Imported" : "Sample data"} · {project.category} · {project.products.length} listings · {project.reviews.length} reviews · {project.createdAt.slice(0, 10)}
                     </p>
                     <p className="mt-2 max-w-2xl text-sm">{project.description || project.provenance}</p>
                   </div>

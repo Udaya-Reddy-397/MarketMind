@@ -98,7 +98,7 @@ function Dashboard() {
                 <li key={item.id} className="flex flex-wrap items-baseline justify-between gap-2 text-sm">
                   <span>{item.name}</span>
                   <span className="text-muted">
-                    {item.dataMode === "demonstration" ? "Demonstration" : item.dataMode === "web_research" ? "Web research" : "Imported"} · {item.createdAt.slice(0, 10)}
+                    {item.dataMode === "web_research" ? "Web research" : item.dataMode === "imported" ? "Imported" : "Sample data"} · {item.createdAt.slice(0, 10)}
                   </span>
                 </li>
               ))}

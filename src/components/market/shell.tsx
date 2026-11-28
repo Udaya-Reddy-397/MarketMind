@@ -132,11 +132,11 @@ export function Shell({ children }: { children: ReactNode }) {
             <p className="truncate text-sm font-medium">{active ? active.name : "No research open"}</p>
             <p className="truncate text-xs text-muted">
               {active
-                ? active.dataMode === "demonstration"
-                  ? "Demonstration dataset"
-                  : active.dataMode === "web_research"
+                ? active.dataMode === "web_research"
                     ? "Web research"
-                    : "Imported CSV"
+                    : active.dataMode === "imported"
+                      ? "Imported CSV"
+                      : ""
                 : "Start a research project"}
             </p>
           </div>
