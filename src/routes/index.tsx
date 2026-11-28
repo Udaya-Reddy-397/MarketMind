@@ -20,7 +20,7 @@ function Dashboard() {
         </p>
       </header>
       {!project || !analysis ? (
-        <Empty title="No research open" body="Start from New Research. The bundled headphones set is only an example, and it is labeled as such." />
+        <Empty title="No research open" body="Go to New Research to import a CSV, search the web, or load the sample headphones dataset." />
       ) : (
         <>
           <Banner mode={project.dataMode} text={project.provenance} />

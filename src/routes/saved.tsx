@@ -17,7 +17,7 @@ function SavedPage() {
         <p className="mt-1 max-w-3xl text-muted">Projects stay in this browser. They are not in a shared database.</p>
       </header>
       {!projects.length ? (
-        <Empty title="Nothing saved" body="Run a research pass. If you cleared storage, the demonstration project will return on the next fresh load only when nothing is saved." />
+        <Empty title="Nothing saved" body="Run a research pass from New Research. Projects are stored in this browser only." />
       ) : (
         <ul className="flex flex-col gap-3">
           {projects.map((project) => (

@@ -1,34 +1,9 @@
 import { create } from "zustand";
 import { DEFAULT_WEIGHTS } from "./engine";
 import { SNAPSHOT_RATES } from "./rates";
-import { DEMO_CATEGORY, DEMO_COMPETITORS, DEMO_MARKETS, DEMO_PRODUCTS, DEMO_REVIEWS } from "./sample";
 import type { Filters, Project, RateBook, Weights } from "./types";
 
 export type ChatMessage = { role: "user" | "assistant"; text: string; evidence?: string[] };
-
-const demo: Project = {
-  id: "demo-headphones",
-  name: "Wireless headphones · demonstration",
-  category: DEMO_CATEGORY,
-  description: "Desk already loaded with the bundled headphones catalog so the demo is not an empty screen.",
-  countries: DEMO_MARKETS,
-  competitors: DEMO_COMPETITORS,
-  keywords: "wireless headphones",
-  researchTypes: [
-    "Price comparison",
-    "Customer review analysis",
-    "Product feature comparison",
-    "Market opportunity analysis",
-    "Competitor analysis",
-  ],
-  createdAt: "2026-11-20T00:00:00.000Z",
-  dataMode: "demonstration",
-  provenance:
-    "Bundled demonstration data, not a live crawl. Prices, ratings, and reviews were prepared for this product demo. Listed review counts are catalog figures. Sentiment uses only the written reviews stored in the project.",
-  products: DEMO_PRODUCTS,
-  reviews: DEMO_REVIEWS,
-  excludedIds: [],
-};
 
 export type MarketState = {
   projects: Project[];
@@ -55,8 +30,8 @@ export type MarketState = {
 };
 
 export const useMarket = create<MarketState>((set) => ({
-  projects: [demo],
-  activeId: demo.id,
+  projects: [],
+  activeId: "",
   filters: { market: "All", competitor: "All" },
   weights: DEFAULT_WEIGHTS,
   rates: SNAPSHOT_RATES,
