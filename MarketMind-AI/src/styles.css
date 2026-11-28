@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --color-bg: var(--mm-bg);
+  --color-surface: var(--mm-surface);
+  --color-surface-2: var(--mm-surface-2);
+  --color-fg: var(--mm-fg);
+  --color-muted: var(--mm-muted);
+  --color-primary: var(--mm-primary);
+  --color-primary-fg: var(--mm-primary-fg);
+  --color-accent: var(--mm-accent);
+  --color-accent-fg: var(--mm-accent-fg);
+  --color-border: var(--mm-border);
+  --color-good: var(--mm-good);
+  --color-warn: var(--mm-warn);
+  --color-bad: var(--mm-bad);
+  --color-good-bg: var(--mm-good-bg);
+  --color-warn-bg: var(--mm-warn-bg);
+  --color-bad-bg: var(--mm-bad-bg);
+  --color-plum: var(--mm-plum);
+}
+
+:root {
+  --mm-bg: #f4f0e6;
+  --mm-surface: #fffdf8;
+  --mm-surface-2: #e8e2d4;
+  --mm-fg: #142033;
+  --mm-muted: #5c6a7c;
+  --mm-primary: #1d4e89;
+  --mm-primary-fg: #f7f4ec;
+  --mm-accent: #0f6e6b;
+  --mm-accent-fg: #f4f0e6;
+  --mm-border: #d9d2c3;
+  --mm-good: #0f6e56;
+  --mm-warn: #8a5a12;
+  --mm-bad: #9c3b32;
+  --mm-good-bg: #e4f3ec;
+  --mm-warn-bg: #f8efd4;
+  --mm-bad-bg: #f8e4e1;
+  --mm-plum: #5c4d8a;
+}
+
+.dark {
+  --mm-bg: #0b1220;
+  --mm-surface: #121a2b;
+  --mm-surface-2: #1c2840;
+  --mm-fg: #e8eef6;
+  --mm-muted: #9aabbf;
+  --mm-primary: #8eb4de;
+  --mm-primary-fg: #0b1220;
+  --mm-accent: #7dcec8;
+  --mm-accent-fg: #0b1220;
+  --mm-border: #2c3d57;
+  --mm-good: #8ed4b0;
+  --mm-warn: #e6c48a;
+  --mm-bad: #f0b2ab;
+  --mm-good-bg: #143028;
+  --mm-warn-bg: #332910;
+  --mm-bad-bg: #3a201d;
+  --mm-plum: #c4b6e6;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    margin: 0;
+    background: var(--mm-bg);
+    color: var(--mm-fg);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid var(--mm-primary);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white;
+  }
+}

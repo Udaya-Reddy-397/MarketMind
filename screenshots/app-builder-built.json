@@ -1,0 +1,41 @@
+{
+  "url": "http://127.0.0.1:8081/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "MarketMind AI",
+      "hasCanvas": false,
+      "bodyTextLen": 1952,
+      "bodyTextHash": "853a0c4cb29e94faf97f0bf2f63f4ce23cfb5b682e0369e7d6aa0a13c30f2f7e",
+      "bodyTextPrefix": "MarketMind AI RESEARCH DESK Dashboard New Research Competitor Co",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "MarketMind AI",
+      "hasCanvas": false,
+      "bodyTextLen": 1952,
+      "bodyTextHash": "853a0c4cb29e94faf97f0bf2f63f4ce23cfb5b682e0369e7d6aa0a13c30f2f7e",
+      "bodyTextPrefix": "MarketMind AI RESEARCH DESK Dashboard New Research Competitor Co",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-built.json",
+  "divergesFromBaseline": true,
+  "baselineReasons": [
+    "desktop: body text changed (2198 -> 1952 chars, hash mismatch)",
+    "mobile: body text changed (2198 -> 1952 chars, hash mismatch)"
+  ]
+}

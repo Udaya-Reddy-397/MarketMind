@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "MarketMind AI",
+      "hasCanvas": false,
+      "bodyTextLen": 2198,
+      "bodyTextHash": "19ed0ca608e81e4a1029a300404b352be4426dfc32d6dc37f8f9bb48fac567e6",
+      "bodyTextPrefix": "MarketMind AI RESEARCH DESK Dashboard New Research Competitor Co",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "MarketMind AI",
+      "hasCanvas": false,
+      "bodyTextLen": 2198,
+      "bodyTextHash": "19ed0ca608e81e4a1029a300404b352be4426dfc32d6dc37f8f9bb48fac567e6",
+      "bodyTextPrefix": "MarketMind AI RESEARCH DESK Dashboard New Research Competitor Co",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-preview.json"
+}
